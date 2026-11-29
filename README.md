@@ -6,7 +6,14 @@ En este TP Integrador se desarrolla la interfaz de un juego sencillo.
 
 ## Como descargar e instalar el proyecto
 
-TODO!
+Antes de instalar el proyecto es necesario crear un archivo .env con el
+siguiente formato:
+
+`{
+    API_URL="https://api.com"
+}`
+
+El proyecto se instala con `npm i`.
 
 ## Como ejecutarlo localmente
 

@@ -1,0 +1,40 @@
+import { validarPalabra } from "../../services/PalabrasService";
+import { toast } from "react-toastify";
+import { Palabra } from "../../utils/esquemas";
+
+function EntradaPalabra() {
+
+    const recibirPalabra = (fd: FormData) => {
+        const resultado = Palabra.safeParse(fd.get("palabra"));
+
+        if (!resultado.success) {
+            resultado.error.issues.forEach((issue) => toast.error(issue.message));
+            return;
+        }
+
+        const palabra = resultado.data;
+
+        validarPalabra(palabra).then((respuesta) => {
+            if (!respuesta)
+                return; // El error de que la respuesta sea null ya esta manejado.
+
+            if (respuesta.exists) {
+                toast.success("La palabra existe!");
+            } else {
+                toast.error("La palabra no existe!");
+            }
+        });
+    }
+
+    return (
+        <>
+            <form className="entrada-form" action={recibirPalabra}>
+                <input name="palabra" className="entrada-form-input" />
+                <button type="submit" className="entrada-form-button">Enviar</button>
+            </form>
+            <p className="entrada-error"></p>
+        </>
+    )
+}
+
+export default EntradaPalabra;
