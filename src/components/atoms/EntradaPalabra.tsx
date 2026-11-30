@@ -3,7 +3,11 @@ import { validarPalabra } from "../../services/PalabrasService";
 import { Palabra } from "../../utils/esquemas";
 import { useJuego } from "../../context/JuegoContext";
 
-function EntradaPalabra() {
+interface EntradaPalabraProps {
+    comenzarJuego: (activo: boolean) => void;
+}
+
+function EntradaPalabra({comenzarJuego}: EntradaPalabraProps) {
 
     const { agregarPalabra, validarRegla } = useJuego();
 
@@ -26,6 +30,7 @@ function EntradaPalabra() {
             return "La palabra no existe";
 
         agregarPalabra(palabra);
+        comenzarJuego(true);
         return "";
     }
 

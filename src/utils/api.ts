@@ -15,6 +15,7 @@ export async function get<Any>(url: string): Promise<Any | null> {
     } catch (error) {
         if (axios.isAxiosError(error)) {
             if (!error.response || error.response.status >= 500) {
+                console.log(error);
                 toast.error('Error inesperado ...');
                 return null;
             }
