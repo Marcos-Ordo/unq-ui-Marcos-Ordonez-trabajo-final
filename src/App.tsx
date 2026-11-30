@@ -1,12 +1,15 @@
 import { Bounce, ToastContainer } from 'react-toastify'
 import './App.css'
-import EntradaPalabra from './components/atoms/EntradaPalabra'
+import AreaJugable from './components/molecules/AreaJugable'
+import JuegoProvider from './context/JuegoProvider'
 
 function App() {
 
     return (
         <>
-            <EntradaPalabra />
+            <JuegoProvider>
+                <AreaJugable />
+            </JuegoProvider>
             <ToastContainer
                 position="top-right"
                 autoClose={1500}

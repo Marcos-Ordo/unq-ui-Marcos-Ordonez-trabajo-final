@@ -1,8 +1,11 @@
 import { validarPalabra } from "../../services/PalabrasService";
 import { toast } from "react-toastify";
 import { Palabra } from "../../utils/esquemas";
+import { useJuego } from "../../context/JuegoContext";
 
 function EntradaPalabra() {
+
+    const { agregarPalabra, checkearPalabra } = useJuego();
 
     const recibirPalabra = (fd: FormData) => {
         const resultado = Palabra.safeParse(fd.get("palabra"));
@@ -14,12 +17,18 @@ function EntradaPalabra() {
 
         const palabra = resultado.data;
 
+        if (checkearPalabra(palabra)) {
+            toast.error("La palabra ya fue dada");
+            return;
+        }
+
         validarPalabra(palabra).then((respuesta) => {
             if (!respuesta)
                 return; // El error de que la respuesta sea null ya esta manejado.
 
             if (respuesta.exists) {
                 toast.success("La palabra existe!");
+                agregarPalabra(palabra);
             } else {
                 toast.error("La palabra no existe!");
             }
