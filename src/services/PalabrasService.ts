@@ -8,10 +8,12 @@ const validarEndpoint = "/api/validate";
 
 export async function validarPalabra(palabra: string): Promise<PalabraValidada | null> {
     try {
-        return get<PalabraValidada>(`${validarEndpoint}?word=${palabra}`);
+        return await get<PalabraValidada>(`${validarEndpoint}?word=${encodeURIComponent(palabra)}`);
     } catch (error) {
-        if (axios.isAxiosError(error) && error.response!.status === 400) {
+        if (axios.isAxiosError(error) && error.response?.status === 400) {
             toast.error("No se envió una palabra para validar.");
+        } else {
+            toast.error("No se pudo validar la palabra.");
         }
         return null;
     }

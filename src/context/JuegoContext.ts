@@ -2,9 +2,9 @@ import { createContext, use } from "react";
 
 export interface JuegoContextType {
     palabrasPrevias: string[];
-    agregarPalabra: (word: string) => void;
+    agregarPalabra: (palabra: string) => void;
     reiniciar: () => void;
-    checkearPalabra: (word: string) => boolean;
+    validarRegla: (palabra: string) => string | null;
 }
 
 export const JuegoContext = createContext<JuegoContextType | null>(null);
