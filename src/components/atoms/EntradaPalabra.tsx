@@ -4,10 +4,13 @@ import { Palabra } from "../../utils/esquemas";
 import { useJuego } from "../../context/JuegoContext";
 
 interface EntradaPalabraProps {
-    comenzarJuego: (activo: boolean) => void;
+    comenzarTemporizador: () => void;
+    pausarTemporizador: () => void;
+    reanudarTemporizador: () => void;
+    bloqueado: boolean;
 }
 
-function EntradaPalabra({comenzarJuego}: EntradaPalabraProps) {
+function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemporizador, bloqueado }: EntradaPalabraProps) {
 
     const { agregarPalabra, validarRegla } = useJuego();
 
@@ -22,15 +25,22 @@ function EntradaPalabra({comenzarJuego}: EntradaPalabraProps) {
         if (errorRegla)
             return errorRegla;
 
+        // Se pausa ANTES de esperar a la API, para que no corra el tiempo durante la consulta.
+        pausarTemporizador();
         const respuesta = await validarPalabra(palabra);
-        if (!respuesta)
-            return ""; // El error de que la respuesta sea null ya esta manejado.
 
-        if (!respuesta.exists)
+        if (!respuesta) {
+            reanudarTemporizador();
+            return ""; // El error de que la respuesta sea null ya esta manejado.
+        }
+
+        if (!respuesta.exists) {
+            reanudarTemporizador();
             return "La palabra no existe";
+        }
 
         agregarPalabra(palabra);
-        comenzarJuego(true);
+        comenzarTemporizador();
         return "";
     }
 
@@ -39,8 +49,8 @@ function EntradaPalabra({comenzarJuego}: EntradaPalabraProps) {
     return (
         <>
             <form className="entrada-form" action={accion}>
-                <input name="palabra" className="entrada-form-input" />
-                <button type="submit" className="entrada-form-button" disabled={pendiente}>Enviar</button>
+                <input name="palabra" className="entrada-form-input" disabled={bloqueado} />
+                <button type="submit" className="entrada-form-button" disabled={pendiente || bloqueado}>Enviar</button>
             </form>
             <p>{error}</p>
         </>
