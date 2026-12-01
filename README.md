@@ -6,12 +6,16 @@ En este TP Integrador se desarrolla la interfaz de un juego sencillo.
 
 ## Como descargar e instalar el proyecto
 
-Antes de instalar el proyecto es necesario crear un archivo .env con el
-siguiente formato:
+Para instalar el proyecto es necesario tener instalado Node.js y npm.
+Desde la página de Node.js te muestra como: [guia](https://nodejs.org/es/download).
 
-`{
+también es necesario crear un archivo .env:
+
+```.env
+{
     API_URL="https://api.com"
-}`
+}
+```
 
 El proyecto se instala con `npm i`.
 
