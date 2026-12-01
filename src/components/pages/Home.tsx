@@ -20,7 +20,7 @@ function HomePage() {
             </ul>
 
             <div>
-                <button onClick={() => navigate('/juego')}>Jugar</button>
+                <button onClick={() => void navigate('/juego')}>Jugar</button>
             </div>
         </div>
     )

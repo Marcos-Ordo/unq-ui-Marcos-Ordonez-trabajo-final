@@ -5,13 +5,13 @@ function Navbar() {
 
     return (
         <nav className="navbar">
-            <div onClick={() => navigate('/juego')}>
+            <div onClick={() => void navigate('/juego')}>
                 <p>Jugar</p>
             </div>
-            <div onClick={() => navigate('/')}>
+            <div onClick={() => void navigate('/')}>
                 <p>Palabras encadenadas</p>
             </div>
-            <div onClick={() => navigate('/leaderboard')}>
+            <div onClick={() => void navigate('/leaderboard')}>
                 <p>Leaderboard</p>
             </div>
         </nav>

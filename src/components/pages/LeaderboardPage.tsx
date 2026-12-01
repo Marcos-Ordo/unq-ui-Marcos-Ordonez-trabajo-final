@@ -5,18 +5,20 @@ function LeaderboardPage() {
 
     return (
         <table>
-            <tr>
-                <th>Jugador</th>
-                <th>Puntaje</th>
-            </tr>
-            {usuarios.map(usuarios => {
-                return (
-                    <tr>
-                        <td>{usuarios.nombre}</td>
-                        <td>{usuarios.puntaje}</td>
+            <thead>
+                <tr>
+                    <th>Jugador</th>
+                    <th>Puntaje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {usuarios.map(usuario => (
+                    <tr key={usuario.id}>
+                        <td>{usuario.nombre}</td>
+                        <td>{usuario.puntaje}</td>
                     </tr>
-                )
-            })}
+                ))}
+            </tbody>
         </table>
     )
 }

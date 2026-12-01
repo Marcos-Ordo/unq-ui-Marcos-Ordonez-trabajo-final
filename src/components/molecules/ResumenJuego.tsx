@@ -16,13 +16,14 @@ function ResumenJuego() {
         setPendiente(true);
 
         const resultado = Nombre.safeParse(fd.get("nombre"));
-        if (!resultado.success)
-            resultado.error.issues.map(error => toast(error.message))
+        if (!resultado.success) {
+            resultado.error.issues.forEach(error => toast(error.message));
+            setPendiente(false);
+            return;
+        }
 
-        const nombre = resultado.data!;
-
-        agregarUsuario({ nombre: nombre, puntaje: puntajeActual })
-        navigate('/leaderboard');
+        agregarUsuario(resultado.data, puntajeActual);
+        void navigate('/leaderboard');
         setPendiente(false);
     }
 
@@ -40,7 +41,7 @@ function ResumenJuego() {
                     <input name="nombre" className="area-jugable-form-input" />
                 </label>
                 <button type="submit" className="area-jugable-form-button" disabled={pendiente}>Enviar</button>
-                <button type="button" className="area-jugable-form-button" onClick={() => navigate('/juego')}>Reintentar</button>
+                <button type="button" className="area-jugable-form-button" onClick={() => void navigate('/juego')}>Reintentar</button>
             </form>
         </>
     )

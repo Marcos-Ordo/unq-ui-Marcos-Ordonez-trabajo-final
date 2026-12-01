@@ -1,5 +1,5 @@
 interface InfoJuegoProps {
-    dato: any;
+    dato: string | number;
     descripcion: string;
 }
 

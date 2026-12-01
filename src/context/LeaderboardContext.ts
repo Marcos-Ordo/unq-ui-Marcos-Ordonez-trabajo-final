@@ -1,13 +1,14 @@
 import { createContext, use } from "react";
 
 export type Usuario = {
+    id: string;
     nombre: string;
     puntaje: number;
 }
 
 export interface LeaderboardContextType {
     usuarios: Usuario[];
-    agregarUsuario: (usuario: Usuario) => void;
+    agregarUsuario: (nombre: string, puntaje: number) => void;
 }
 
 export const Leaderboardcontext = createContext<LeaderboardContextType | null>(null);

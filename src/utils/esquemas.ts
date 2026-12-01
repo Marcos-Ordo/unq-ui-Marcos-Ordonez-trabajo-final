@@ -10,6 +10,7 @@ export const Nombre = z.string("El nombre no es un texto")
 
 export const Usuarios = z.array(
     z.object({
+        id: z.string().default(() => crypto.randomUUID()),
         nombre: Nombre,
         puntaje: z.number("El puntaje no es un numero")
             .int("El puntaje no es un entero")

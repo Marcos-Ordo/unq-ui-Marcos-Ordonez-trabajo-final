@@ -24,7 +24,8 @@ function LeaderboardProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(CLAVE_STORAGE, JSON.stringify(usuarios));
     }, [usuarios]);
 
-    const agregarUsuario = (usuario: Usuario) => {
+    const agregarUsuario = (nombre: string, puntaje: number) => {
+        const usuario: Usuario = { id: crypto.randomUUID(), nombre, puntaje };
         setUsuarios(prev => {
             const i = prev.findIndex(y => usuario.puntaje > y.puntaje);
             return i === -1 ? [...prev, usuario] : prev.toSpliced(i, 0, usuario);
