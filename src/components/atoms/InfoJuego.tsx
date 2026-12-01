@@ -1,3 +1,5 @@
+import "./styles/InfoJuego.css";
+
 interface InfoJuegoProps {
     dato: string | number;
     descripcion: string;
@@ -5,9 +7,9 @@ interface InfoJuegoProps {
 
 function InfoJuego({ dato, descripcion }: InfoJuegoProps) {
     return (
-        <div>
-            <p>{dato}</p>
-            <p>{descripcion}</p>
+        <div className="info-juego">
+            <p className="info-juego-dato">{dato}</p>
+            <p className="info-juego-descripcion">{descripcion}</p>
         </div>
     )
 }

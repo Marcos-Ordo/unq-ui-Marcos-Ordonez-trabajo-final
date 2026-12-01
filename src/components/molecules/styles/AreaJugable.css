@@ -1,0 +1,94 @@
+.area-jugable-header {
+    display: flex;
+    justify-content: space-around;
+}
+
+.area-jugable hr,
+.juego hr {
+    border: none;
+    border-top: 1px solid var(--color-borde);
+    margin: 1.5rem 0;
+}
+
+.area-jugable-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.area-jugable-form label {
+    flex: 1;
+}
+
+.area-jugable-form label p {
+    margin: 0 0 0.25rem;
+    color: var(--color-texto-suave);
+}
+
+.area-jugable-form-input {
+    flex: 1;
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+    color: var(--color-texto-fuerte);
+    background-color: transparent;
+    border: 1px solid var(--color-borde);
+}
+
+.area-jugable-form-input:focus {
+    outline: none;
+    border-color: var(--color-texto-fuerte);
+}
+
+.area-jugable-form-button {
+    padding: 0.5rem 1.5rem;
+    font: inherit;
+    color: var(--color-texto-fuerte);
+    border: 1px solid var(--color-texto-fuerte);
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.area-jugable-form-button:hover:not(:disabled) {
+    background-color: var(--color-texto-fuerte);
+    color: var(--color-fondo);
+}
+
+.area-jugable-form-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Reserva el alto de una línea para que el layout no salte al aparecer un error. */
+.area-jugable-error {
+    min-height: 1.5em;
+    margin: 0.5rem 0;
+    color: var(--color-error);
+}
+
+.area-jugable-palabras-previas {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    color: var(--color-texto-suave);
+}
+
+.area-jugable-palabra-actual {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--color-texto-fuerte);
+}
+
+.area-jugable-ultima-letra {
+    padding: 0 0.15em;
+    margin-left: 0.05em;
+    border-radius: 3px;
+    background-color: var(--color-texto-fuerte);
+    color: var(--color-fondo);
+}
+
+.area-jugable-titulo {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-texto-fuerte);
+}

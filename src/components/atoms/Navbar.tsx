@@ -1,19 +1,12 @@
-import { useNavigate } from "react-router";
+import { NavLink } from "react-router";
+import "./styles/Navbar.css";
 
 function Navbar() {
-    const navigate = useNavigate();
-
     return (
         <nav className="navbar">
-            <div onClick={() => void navigate('/juego')}>
-                <p>Jugar</p>
-            </div>
-            <div onClick={() => void navigate('/')}>
-                <p>Palabras encadenadas</p>
-            </div>
-            <div onClick={() => void navigate('/leaderboard')}>
-                <p>Leaderboard</p>
-            </div>
+            <NavLink to="/juego" className="navbar-link">Jugar</NavLink>
+            <NavLink to="/" end className="navbar-titulo">Palabras encadenadas</NavLink>
+            <NavLink to="/leaderboard" className="navbar-link">Leaderboard</NavLink>
         </nav>
     )
 }

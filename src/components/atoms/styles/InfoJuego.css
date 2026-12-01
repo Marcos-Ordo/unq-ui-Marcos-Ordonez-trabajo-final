@@ -1,0 +1,15 @@
+.info-juego {
+    text-align: center;
+}
+
+.info-juego-dato {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--color-texto-fuerte);
+}
+
+.info-juego-descripcion {
+    margin: 0;
+    color: var(--color-texto-suave);
+}

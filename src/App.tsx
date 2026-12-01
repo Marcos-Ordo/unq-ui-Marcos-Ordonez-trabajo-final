@@ -1,5 +1,4 @@
 import { Bounce, ToastContainer } from 'react-toastify'
-import './App.css'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import HomePage from './components/pages/Home'
 import Error404Page from './components/pages/Error404Page'

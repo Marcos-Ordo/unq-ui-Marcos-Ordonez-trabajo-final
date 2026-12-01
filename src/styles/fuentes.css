@@ -1,0 +1,5 @@
+@import "@fontsource-variable/nunito";
+
+:root {
+    --fuente-principal: "Nunito Variable", system-ui, sans-serif;
+}

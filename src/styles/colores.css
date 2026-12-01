@@ -1,0 +1,8 @@
+:root {
+    --color-fondo: #181818;
+    --color-borde: #333;
+    --color-texto: #ddd;
+    --color-texto-suave: #aaa;
+    --color-texto-fuerte: #eee;
+    --color-error: #e57373;
+}

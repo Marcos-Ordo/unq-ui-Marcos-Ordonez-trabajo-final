@@ -47,7 +47,10 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
     return (
         <>
             <form className="area-jugable-form" action={accion}>
-                <input name="palabra" className="area-jugable-form-input" />
+                <input name="palabra"
+                    className="area-jugable-form-input"
+                    autoComplete="off"
+                />
                 <button type="submit" className="area-jugable-form-button" disabled={pendiente}>Enviar</button>
             </form>
             <p className="area-jugable-error">{error}</p>

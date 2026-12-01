@@ -1,0 +1,36 @@
+.error404 {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.error404-codigo {
+    margin: 0;
+    font-size: 5rem;
+    font-weight: bold;
+    line-height: 1;
+    color: var(--color-texto-fuerte);
+}
+
+.error404-titulo {
+    margin: 1rem 0 0.5rem;
+}
+
+.error404-texto {
+    margin: 0 0 2rem;
+    color: var(--color-texto-suave);
+}
+
+.error404-boton {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    color: var(--color-texto-fuerte);
+    border: 1px solid var(--color-texto-fuerte);
+    text-decoration: none;
+}
+
+.error404-boton:hover {
+    background-color: var(--color-texto-fuerte);
+    color: var(--color-fondo);
+}

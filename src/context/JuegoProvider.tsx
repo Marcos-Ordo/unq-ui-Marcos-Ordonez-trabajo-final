@@ -10,7 +10,7 @@ function JuegoProvider({ children }: { children: ReactNode }) {
     const [puntajeActual, setPuntajeActual] = useState(0);
 
     const agregarPalabra = (palabra: string) => {
-        setPalabrasPrevias(prev => [...prev, palabra.toLocaleLowerCase()]);
+        setPalabrasPrevias(prev => [palabra.toLocaleLowerCase(), ...prev]);
         setPuntajeActual(prev => prev + palabra.length);
     }
 
@@ -25,7 +25,7 @@ function JuegoProvider({ children }: { children: ReactNode }) {
         if (palabrasPrevias.some(previa => sinTildes(previa) === normalizada))
             return "La palabra ya fue utilizada";
 
-        const ultimaLetra = sinTildes(palabrasPrevias.at(-1) ?? "").at(-1);
+        const ultimaLetra = sinTildes(palabrasPrevias.at(0) ?? "").at(-1);
 
         if (ultimaLetra !== undefined && normalizada.at(0) !== ultimaLetra)
             return `La palabra no respeta la regla de encadenamiento: debe empezar con "${ultimaLetra}"`;
