@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-function useTemporizador(segundos: number, alTerminar: () => void) {
+interface HTemporizador {
+    restante: number;
+    activo: boolean;
+    comenzar: () => void;
+    pausar: () => void;
+    reanudar: () => void;
+    reiniciar: () => void;
+}
+
+function useTemporizador(segundos: number, alTerminar: () => void): HTemporizador {
 
     const [restante, setRestante] = useState(segundos);
     const [activo, setActivo] = useState(false);
@@ -38,14 +47,17 @@ function useTemporizador(segundos: number, alTerminar: () => void) {
         }, 200);
     }, [detenerIntervalo]);
 
-    // Arranca desde `segundos` (si ya estaba corriendo o pausado, vuelve a empezar).
+    // Si por algun motivo se desmonta el componente que utiliza el hook, necesito detener el intervalo para que no quede ejecutando.
+    useEffect(() => detenerIntervalo, [detenerIntervalo]);
+
+    // Exportado
+
     const comenzar = useCallback(() => {
         pausadoCon.current = null;
         setRestante(segundos);
         correr(segundos * 1000);
     }, [segundos, correr]);
 
-    // Frena la cuenta guardando cuánto faltaba. Si no estaba corriendo, no hace nada.
     const pausar = useCallback(() => {
         if (intervalo.current === null)
             return;
@@ -68,9 +80,6 @@ function useTemporizador(segundos: number, alTerminar: () => void) {
         setActivo(false);
         setRestante(segundos);
     }, [segundos, detenerIntervalo]);
-
-    // Si por algun motivo se desmonta el componente que utiliza el hook, necesito detener el intervalo para que no quede ejecutando.
-    useEffect(() => detenerIntervalo, [detenerIntervalo]);
 
     return { restante, activo, comenzar, pausar, reanudar, reiniciar };
 }

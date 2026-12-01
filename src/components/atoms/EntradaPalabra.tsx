@@ -48,11 +48,11 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
 
     return (
         <>
-            <form className="entrada-form" action={accion}>
-                <input name="palabra" className="entrada-form-input" disabled={bloqueado} />
-                <button type="submit" className="entrada-form-button" disabled={pendiente || bloqueado}>Enviar</button>
+            <form className="area-jugable-form" action={accion}>
+                <input name="palabra" className="area-jugable-form-input" disabled={bloqueado} />
+                <button type="submit" className="area-jugable-form-button" disabled={pendiente || bloqueado}>Enviar</button>
             </form>
-            <p>{error}</p>
+            <p className="area-jugable-error">{error}</p>
         </>
     )
 }

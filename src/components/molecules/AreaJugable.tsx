@@ -1,18 +1,23 @@
 import EntradaPalabra from "../atoms/EntradaPalabra";
 import { useJuego } from "../../context/JuegoContext";
-import Temporizador from "../atoms/Temporizador";
 import useTemporizador from "../../hooks/useTemporizador";
 import { useState } from "react";
+import InfoJuego from "../atoms/InfoJuego";
 
 function AreaJugable() {
 
-    const { palabrasPrevias } = useJuego();
+    const { palabrasPrevias, puntajeActual } = useJuego();
     const [terminado, setTerminado] = useState(false);
     const { restante, comenzar, pausar, reanudar } = useTemporizador(15, () => setTerminado(true));
 
     return (
-        <>
-            <Temporizador restante={restante} />
+        <div className="area-jugable">
+            <div className="area-jugable-header">
+                <InfoJuego dato={puntajeActual} descripcion={"puntaje"} />
+                <InfoJuego dato={restante} descripcion={"tiempo"} />
+                <InfoJuego dato={palabrasPrevias.length} descripcion={"palabras"} />
+            </div>
+            <hr />
             <EntradaPalabra
                 comenzarTemporizador={comenzar}
                 pausarTemporizador={pausar}
@@ -21,10 +26,10 @@ function AreaJugable() {
             />
             {palabrasPrevias.length > 0 && <ol>
                 {palabrasPrevias.map(word => {
-                    return <li key={word}>{word}</li>
+                    return <li className="area-jugable-palabras-previas" key={word}>{word}</li>
                 })}
             </ol>}
-        </>
+        </div>
     )
 }
 

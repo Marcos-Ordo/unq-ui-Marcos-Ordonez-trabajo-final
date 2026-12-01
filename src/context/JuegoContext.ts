@@ -1,6 +1,7 @@
 import { createContext, use } from "react";
 
 export interface JuegoContextType {
+    puntajeActual: number;
     palabrasPrevias: string[];
     agregarPalabra: (palabra: string) => void;
     reiniciar: () => void;
