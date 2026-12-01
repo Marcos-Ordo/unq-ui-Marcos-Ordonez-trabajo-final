@@ -4,21 +4,29 @@ En este TP Integrador se desarrolla la interfaz de un juego sencillo.
 
 [Consigna](https://github.com/unq-ui/material/blob/master/TFIs/2026s2-TFI.md)
 
-## Como descargar e instalar el proyecto
+## Requisitos
 
-Para instalar el proyecto es necesario tener instalado Node.js y npm.
-Desde la página de Node.js te muestra como: [guia](https://nodejs.org/es/download).
+- Node.js 20.19+ (o 22+) y npm. [Guía de instalación](https://nodejs.org/es/download)
 
-también es necesario crear un archivo .env:
+## Instalación
 
-```.env
-{
-    API_URL="https://api.com"
-}
+```bash
+git clone <url-del-repo>
+cd unq-ui-Marcos-Ordonez-trabajo-final
+npm i
 ```
 
-El proyecto se instala con `npm i`.
+También hay que crear un archivo `.env` en la raíz del proyecto con la URL
+de la API (reemplazar por la URL real):
 
-## Como ejecutarlo localmente
+```env
+VITE_API_URL=https://apiDeEjemplo.com
+```
 
-Para ejecutar la interfaz utilizar el comando `npm run dev`.
+## Ejecución local
+
+```bash
+npm run dev
+```
+
+La app queda disponible en <http://localhost:5173>.
