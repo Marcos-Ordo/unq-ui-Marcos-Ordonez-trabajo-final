@@ -6,13 +6,9 @@ import "./styles/Juego.css";
 function JuegoPage() {
     const [terminado, setTerminado] = useState(false);
 
-    const terminar = () => {
-        setTerminado(true);
-    }
-
     return (
         <div className="juego">
-            {!terminado && <AreaJugable alTerminar={terminar} />}
+            {!terminado && <AreaJugable alTerminar={() => setTerminado(true)} />}
             {terminado && <ResumenJuego />}
         </div>
     )

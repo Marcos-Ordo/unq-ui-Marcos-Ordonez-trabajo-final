@@ -1,4 +1,4 @@
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { validarPalabra } from "../../services/PalabrasService";
 import { Palabra } from "../../utils/esquemas";
 import { useJuego } from "../../context/JuegoContext";
@@ -12,11 +12,14 @@ interface EntradaPalabraProps {
 function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemporizador }: EntradaPalabraProps) {
 
     const { agregarPalabra, validarRegla } = useJuego();
+    const [input, setInput] = useState("");
 
     const recibirPalabra = async (_errorPrevio: string, fd: FormData): Promise<string> => {
         const resultado = Palabra.safeParse(fd.get("palabra"));
-        if (!resultado.success)
+        if (!resultado.success) {
+            setInput(""); // Si el input nisiquiera era una palabra, no me interesa mantenerlo
             return resultado.error.issues[0].message;
+        }
 
         const palabra = resultado.data;
 
@@ -38,6 +41,7 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
         }
 
         agregarPalabra(palabra);
+        setInput("");
         comenzarTemporizador();
         return "";
     }
@@ -50,6 +54,8 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
                 <input name="palabra"
                     className="area-jugable-form-input"
                     autoComplete="off"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
                 />
                 <button type="submit" className="area-jugable-form-button" disabled={pendiente}>Enviar</button>
             </form>

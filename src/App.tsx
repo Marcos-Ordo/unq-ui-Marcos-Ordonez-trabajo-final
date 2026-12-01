@@ -1,6 +1,6 @@
 import { Bounce, ToastContainer } from 'react-toastify'
 import { BrowserRouter, Route, Routes } from 'react-router'
-import HomePage from './components/pages/Home'
+import HomePage from './components/pages/HomePage'
 import Error404Page from './components/pages/Error404Page'
 import LeaderboardPage from './components/pages/LeaderboardPage'
 import Navbar from './components/atoms/Navbar'

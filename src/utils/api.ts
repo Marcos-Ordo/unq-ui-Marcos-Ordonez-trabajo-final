@@ -9,13 +9,12 @@ const api = axios.create({
 export async function get<Any>(url: string): Promise<Any | null> {
     try {
         const { data } = await api.get<Any>(url, {
-            timeout: 5000,
+            timeout: 15000,
         });
         return data;
     } catch (error) {
         if (axios.isAxiosError(error)) {
             if (!error.response || error.response.status >= 500) {
-                console.log(error);
                 toast.error('Error inesperado ...');
                 return null;
             }

@@ -32,10 +32,9 @@ function AreaJugable({ alTerminar }: AreaJugableProps) {
                 ? <p>Acá van las palabras que vas escribiendo ...</p>
                 : <ol reversed>
                     {palabrasPrevias.map((word, i) => {
-                        if (i > 0)
-                            return <li className="area-jugable-palabras-previas" key={word}>{word}</li>
-
-                        return (
+                        return (i > 0) 
+                        ? <li className="area-jugable-palabras-previas" key={word}>{word}</li>
+                        : (
                             <li className="area-jugable-palabras-previas area-jugable-palabra-actual" key={word}>
                                 {word.slice(0, -1)}
                                 <span className="area-jugable-ultima-letra">{word.at(-1)}</span>

@@ -59,7 +59,6 @@
     cursor: default;
 }
 
-/* Reserva el alto de una línea para que el layout no salte al aparecer un error. */
 .area-jugable-error {
     min-height: 1.5em;
     margin: 0.5rem 0;

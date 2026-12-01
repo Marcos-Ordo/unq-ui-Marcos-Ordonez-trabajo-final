@@ -18,7 +18,7 @@ function ResumenJuego() {
 
         const resultado = Nombre.safeParse(fd.get("nombre"));
         if (!resultado.success) {
-            resultado.error.issues.forEach(error => toast(error.message));
+            resultado.error.issues.forEach(error => toast.error(error.message));
             setPendiente(false);
             return;
         }

@@ -5,6 +5,7 @@ export const Palabra = z.string("El input no es un texto")
     .regex(/^[\p{L}]*$/u, { error: "El input contiene digitos o espacios." });
 
 export const Nombre = z.string("El nombre no es un texto")
+    .trim()
     .nonempty("El nombre no puede ser vacio")
     .max(16, "El nombre no puede ser de más de 16 caracteres");
 

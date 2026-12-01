@@ -1,8 +1,6 @@
 @import "./styles/colores.css";
 @import "./styles/fuentes.css";
 
-/* Que width/height incluyan padding y borde: evita que los inputs con
-   width: 100% se salgan de su contenedor. */
 *,
 *::before,
 *::after {

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Leaderboardcontext, type Usuario } from "./LeaderboardContext";
+import { LeaderboardContext, type Usuario } from "./LeaderboardContext";
 import { Usuarios } from "../utils/esquemas";
+import { toast } from "react-toastify";
 
 const CLAVE_STORAGE = "leaderboard";
 
@@ -21,7 +22,11 @@ function LeaderboardProvider({ children }: { children: ReactNode }) {
     const [usuarios, setUsuarios] = useState<Usuario[]>(cargarUsuarios);
 
     useEffect(() => {
-        localStorage.setItem(CLAVE_STORAGE, JSON.stringify(usuarios));
+        try {
+            localStorage.setItem(CLAVE_STORAGE, JSON.stringify(usuarios));
+        } catch {
+            toast.error("No se pudo guardar el leaderboard");
+        }
     }, [usuarios]);
 
     const agregarUsuario = (nombre: string, puntaje: number) => {
@@ -33,9 +38,9 @@ function LeaderboardProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <Leaderboardcontext value={{ usuarios, agregarUsuario }}>
+        <LeaderboardContext value={{ usuarios, agregarUsuario }}>
             {children}
-        </Leaderboardcontext>
+        </LeaderboardContext>
     )
 }
 

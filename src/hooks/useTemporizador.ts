@@ -46,10 +46,11 @@ function useTemporizador(segundos: number, alTerminar: () => void): HTemporizado
         }, 200);
     }, [detenerIntervalo]);
 
-    // Si por algun motivo se desmonta el componente que utiliza el hook, necesito detener el intervalo para que no quede ejecutando.
+    // Cuando se desmonta el componente que utiliza el hook,
+    // necesito detener el intervalo para que no quede ejecutando.
     useEffect(() => detenerIntervalo, [detenerIntervalo]);
 
-    // Exportado
+    // --- Exportado ---
 
     const comenzar = useCallback(() => {
         pausadoCon.current = null;
