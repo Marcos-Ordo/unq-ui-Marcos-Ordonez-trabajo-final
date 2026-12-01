@@ -6,7 +6,6 @@ interface HTemporizador {
     comenzar: () => void;
     pausar: () => void;
     reanudar: () => void;
-    reiniciar: () => void;
 }
 
 function useTemporizador(segundos: number, alTerminar: () => void): HTemporizador {
@@ -74,14 +73,7 @@ function useTemporizador(segundos: number, alTerminar: () => void): HTemporizado
         correr(ms);
     }, [correr]);
 
-    const reiniciar = useCallback(() => {
-        detenerIntervalo();
-        pausadoCon.current = null;
-        setActivo(false);
-        setRestante(segundos);
-    }, [segundos, detenerIntervalo]);
-
-    return { restante, activo, comenzar, pausar, reanudar, reiniciar };
+    return { restante, activo, comenzar, pausar, reanudar };
 }
 
 export default useTemporizador;

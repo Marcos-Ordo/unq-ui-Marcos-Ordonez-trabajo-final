@@ -7,10 +7,9 @@ interface EntradaPalabraProps {
     comenzarTemporizador: () => void;
     pausarTemporizador: () => void;
     reanudarTemporizador: () => void;
-    bloqueado: boolean;
 }
 
-function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemporizador, bloqueado }: EntradaPalabraProps) {
+function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemporizador }: EntradaPalabraProps) {
 
     const { agregarPalabra, validarRegla } = useJuego();
 
@@ -25,7 +24,6 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
         if (errorRegla)
             return errorRegla;
 
-        // Se pausa ANTES de esperar a la API, para que no corra el tiempo durante la consulta.
         pausarTemporizador();
         const respuesta = await validarPalabra(palabra);
 
@@ -49,8 +47,8 @@ function EntradaPalabra({ comenzarTemporizador, pausarTemporizador, reanudarTemp
     return (
         <>
             <form className="area-jugable-form" action={accion}>
-                <input name="palabra" className="area-jugable-form-input" disabled={bloqueado} />
-                <button type="submit" className="area-jugable-form-button" disabled={pendiente || bloqueado}>Enviar</button>
+                <input name="palabra" className="area-jugable-form-input" />
+                <button type="submit" className="area-jugable-form-button" disabled={pendiente}>Enviar</button>
             </form>
             <p className="area-jugable-error">{error}</p>
         </>

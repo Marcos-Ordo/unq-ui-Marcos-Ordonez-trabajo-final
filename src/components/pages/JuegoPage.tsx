@@ -1,9 +1,18 @@
+import { useState } from "react";
 import AreaJugable from "../molecules/AreaJugable";
+import ResumenJuego from "../molecules/ResumenJuego";
 
 function JuegoPage() {
+    const [terminado, setTerminado] = useState(false);
+
+    const terminar = () => {
+        setTerminado(true);
+    }
+
     return (
         <>
-            <AreaJugable />
+            {!terminado && <AreaJugable alTerminar={terminar} />}
+            {terminado && <ResumenJuego />}
         </>
     )
 }
